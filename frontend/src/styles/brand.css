@@ -1,0 +1,95 @@
+/* =============================================================================
+   PITWALL — Brand Stylesheet
+   ============================================================================= */
+
+/* Tailwind CSS — these three lines MUST come first or layout classes won't work */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Formula 1 Font Family
+   Fonts live in frontend/public/fonts/ — Vite serves public/ at the root URL,
+   so the browser fetches them as /fonts/Formula1-Bold-4.ttf */
+@font-face {
+  font-family: 'Formula1';
+  src: url('/fonts/Formula1-Bold-4.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Formula1';
+  src: url('/fonts/Formula1-Regular-1.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Brand CSS Variables */
+:root {
+  --brand-bg:         #09110D;
+  --brand-green:      #00D9A3;
+  --brand-yellow:     #f0e04e;
+  --brand-red:        #ff4444;
+  --brand-data-gap:   #00FF87;
+  --brand-teammate:   #dd44ff;
+  --brand-panel:      #0f1f18;
+  --brand-border:     #1a3329;
+}
+
+/* Base resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: #ffffff;
+  font-family: 'Formula1', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--brand-bg); }
+::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-green); }
+
+/* Recharts overrides — force dark background on chart containers */
+.recharts-wrapper { font-family: 'Formula1', system-ui, sans-serif !important; }
+.recharts-cartesian-axis-tick-value { fill: #888 !important; font-size: 11px !important; }
+.recharts-legend-item-text { color: #ccc !important; font-size: 12px !important; }
+.recharts-tooltip-wrapper { z-index: 100; }
+
+/* Panel card base */
+.panel-card {
+  background: var(--brand-panel);
+  border: 1px solid var(--brand-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+/* Compound badge */
+.compound-badge {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+/* Loading spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--brand-border);
+  border-top-color: var(--brand-green);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}

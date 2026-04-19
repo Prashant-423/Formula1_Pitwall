@@ -1,0 +1,20 @@
+# =============================================================================
+# PITWALL — Backend Python Dependencies
+# =============================================================================
+# Run this ONCE to install into your existing .venv:
+#
+#   cd Formula1/
+#   .venv/bin/pip install -r pitwall/backend/requirements.txt
+#
+# fastf1 is already installed (v3.8.1). This adds the web server layer.
+# =============================================================================
+
+fastapi>=0.110.0          # Web framework + WebSocket support
+uvicorn[standard]>=0.29.0 # ASGI server (runs FastAPI)
+httpx>=0.27.0             # Async HTTP client (for OpenF1 API calls — Week 3)
+python-dotenv>=1.0.0      # Environment variable management
+
+# Already in .venv — listed here for completeness:
+# fastf1>=3.8.0
+# pandas>=2.0.0
+# numpy>=1.26.0

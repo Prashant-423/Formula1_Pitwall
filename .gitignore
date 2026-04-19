@@ -1,0 +1,38 @@
+# =============================================================================
+# PITWALL — Git Ignore Rules
+# =============================================================================
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.local
+.env.*.local
+
+# ── Node / React ──────────────────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ── macOS system files ────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── Editor configs (keep local) ───────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+
+# ── FastF1 cache (large binary files — rebuild locally with fastf1) ───────────
+# Uncomment the line below if you ever move the cache inside this folder:
+# cache/
+
+# ── Render outputs (large files — not needed in the repo) ─────────────────────
+# The pitwall app has no output files, so nothing to exclude here.
+# If you add export features later, add their output paths here.

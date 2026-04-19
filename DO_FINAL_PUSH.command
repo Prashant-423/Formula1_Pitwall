@@ -1,57 +1,75 @@
 #!/bin/bash
 # =============================================================================
-# PITWALL — Final push to GitHub
-# Double-click this once to send all your code to GitHub.
+# PITWALL — Push to GitHub (with token authentication)
 # =============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
 
-GITHUB_URL="https://github.com/Prashant-423/Formula1_Pitwall.git"
+GITHUB_REPO="Prashant-423/Formula1_Pitwall"
 
 clear
 echo ""
-echo "  PITWALL — Pushing to GitHub..."
+echo "  PITWALL — Pushing to GitHub"
+echo "  ================================"
+echo ""
+echo "  Paste your GitHub Personal Access Token below."
+echo "  (It starts with ghp_ — get it from github.com/settings/tokens)"
+echo "  Note: nothing will appear as you type. That is normal."
+echo ""
+read -s -p "  Token: " TOKEN
 echo ""
 
-# Initialise git if not done yet
+if [ -z "$TOKEN" ]; then
+  echo ""
+  echo "  ✗ No token entered. Please run the script again and paste your token."
+  echo ""
+  read -p "  Press ENTER to close."
+  exit 1
+fi
+
+REMOTE_URL="https://${TOKEN}@github.com/${GITHUB_REPO}.git"
+
+echo ""
+echo "  Setting up git..."
+
+# Initialise git if needed
 if [ ! -d ".git" ]; then
-  echo "  Setting up git..."
   git init -b main
 fi
 
-# Stage all files
+# Stage everything
 git add .
 
-# Commit (skip if nothing to commit)
-git diff --cached --quiet || git commit -m "feat: Pitwall v1.0 — F1 strategy dashboard (@prashantonf1)"
+# Commit only if there are changes
+if ! git diff --cached --quiet; then
+  git commit -m "feat: Pitwall v1.0 — F1 strategy dashboard (@prashantonf1)"
+fi
 
-# Add remote (remove existing one first if there was a mistake)
+# Set remote with token embedded in URL
 git remote remove origin 2>/dev/null
-git remote add origin "$GITHUB_URL"
-
-# Set branch to main and push
+git remote add origin "$REMOTE_URL"
 git branch -M main
 
-echo ""
-echo "  Pushing to GitHub — this may ask for your GitHub password..."
-echo "  (If prompted for password, use a GitHub Personal Access Token, not your regular password)"
+echo "  Pushing your code..."
 echo ""
 
 git push -u origin main
+PUSH_RESULT=$?
 
 echo ""
-if [ $? -eq 0 ]; then
-  echo "  ✓ SUCCESS! Your code is now live on GitHub."
+if [ $PUSH_RESULT -eq 0 ]; then
+  echo "  ✓ SUCCESS! Your code is live on GitHub."
   echo ""
-  echo "  View it at: https://github.com/Prashant-423/Formula1_Pitwall"
+  echo "  https://github.com/${GITHUB_REPO}"
   echo ""
-  open "https://github.com/Prashant-423/Formula1_Pitwall"
+  open "https://github.com/${GITHUB_REPO}"
 else
-  echo "  ✗ Push failed. This usually means GitHub needs you to authenticate."
+  echo "  ✗ Push failed."
   echo ""
-  echo "  Fix: Go to GitHub → Settings → Developer settings → Personal access tokens"
-  echo "  Create a token with 'repo' scope, then use that as your password when prompted."
+  echo "  Most likely cause: the token was wrong or expired."
+  echo "  Go to github.com/settings/tokens and generate a new one,"
+  echo "  then run this script again."
   echo ""
   open "https://github.com/settings/tokens/new?scopes=repo&description=Pitwall"
 fi
